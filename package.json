@@ -1,0 +1,50 @@
+{
+  "name": "@solidexpert/ngx-tooltip",
+  "version": "22.0.0",
+  "description": "Simple tooltip directive for Angular using Bootstrap 3 CSS. Fork of pleerock/ngx-tooltip, maintained by solidexpert-ltd.",
+  "license": "MIT",
+  "author": "Umed Khudoiberdiev <pleerock.me@gmail.com>",
+  "contributors": [
+    "solidexpert-ltd (https://github.com/solidexpert-ltd)"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/solidexpert-ltd/ngx-tooltip.git"
+  },
+  "bugs": {
+    "url": "https://github.com/solidexpert-ltd/ngx-tooltip/issues"
+  },
+  "homepage": "https://github.com/solidexpert-ltd/ngx-tooltip#readme",
+  "keywords": [
+    "angular",
+    "tooltip",
+    "ngx-tooltip",
+    "bootstrap"
+  ],
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26"
+  },
+  "scripts": {
+    "build": "ng-packagr -p ng-package.json -c tsconfig.lib.prod.json"
+  },
+  "peerDependencies": {
+    "@angular/common": ">=22.0.0",
+    "@angular/core": ">=22.0.0",
+    "rxjs": "^7.8.2"
+  },
+  "dependencies": {
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/cli": "22.3.0",
+    "@angular/common": "22.3.0",
+    "@angular/compiler": "22.3.0",
+    "@angular/compiler-cli": "22.3.0",
+    "@angular/core": "22.3.0",
+    "@angular/platform-browser": "22.3.0",
+    "ng-packagr": "22.3.0",
+    "rxjs": "^7.8.2",
+    "typescript": "~6.0.3",
+    "zone.js": "~0.16.3"
+  }
+}

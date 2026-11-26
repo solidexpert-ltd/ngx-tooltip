@@ -1,0 +1,63 @@
+name: Publish to npm
+
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Set publish version
+        env:
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const pkgPath = 'package.json';
+          const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+          const raw =
+            (pkg.devDependencies && pkg.devDependencies['@angular/core']) ||
+            (pkg.peerDependencies && pkg.peerDependencies['@angular/core']);
+          if (!raw) {
+            throw new Error('missing @angular/core');
+          }
+          const major = String(raw).replace(/^[^0-9]*/, '').split('.')[0];
+          const run = process.env.GITHUB_RUN_NUMBER;
+          if (!run) {
+            throw new Error('GITHUB_RUN_NUMBER is not defined.');
+          }
+          pkg.version = `${major}.0.${run}`;
+          fs.writeFileSync(pkgPath, JSON.stringify(pkg, null, 2) + '\n');
+          console.log(`Publish version: ${pkg.version}`);
+          NODE
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish to npm
+        working-directory: dist
+        run: |
+          if [ -n "${NPM_CONFIG_USERCONFIG:-}" ] && [ -f "$NPM_CONFIG_USERCONFIG" ]; then
+            sed -i '/_authToken/d' "$NPM_CONFIG_USERCONFIG"
+          fi
+          unset NODE_AUTH_TOKEN
+          npm publish --access public --tag latest
