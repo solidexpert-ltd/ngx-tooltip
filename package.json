@@ -1,7 +1,7 @@
 {
   "name": "@solidexpert/ngx-tooltip",
   "version": "22.0.0",
-  "description": "Simple tooltip directive for Angular using Bootstrap 3 CSS. Fork of pleerock/ngx-tooltip, maintained by solidexpert-ltd.",
+  "description": "Lightweight tooltip directive for Angular 22 with flexible placement and custom HTML content support.",
   "license": "MIT",
   "author": "Umed Khudoiberdiev <pleerock.me@gmail.com>",
   "contributors": [
@@ -14,7 +14,7 @@
   "bugs": {
     "url": "https://github.com/solidexpert-ltd/ngx-tooltip/issues"
   },
-  "homepage": "https://github.com/solidexpert-ltd/ngx-tooltip#readme",
+  "homepage": "https://docs.solid.expert/library/ngx-tooltip",
   "keywords": [
     "angular",
     "tooltip",

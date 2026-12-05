@@ -1,5 +1,11 @@
 # @solidexpert/ngx-tooltip
 
+<!-- solidexpert-ecosystem-start -->
+[![npm version](https://img.shields.io/npm/v/%40solidexpert%2Fngx-tooltip?color=cb3837&label=npm)](https://www.npmjs.com/package/@solidexpert/ngx-tooltip) [![Docs](https://img.shields.io/badge/docs-docs.solid.expert-3f78e0)](https://docs.solid.expert/library/ngx-tooltip) [![Maintained by Solidexpert](https://img.shields.io/badge/maintained%20by-solid.expert-1f2937)](https://solid.expert)
+
+> **Documentation:** [https://docs.solid.expert/library/ngx-tooltip](https://docs.solid.expert/library/ngx-tooltip) · **npm:** [`@solidexpert/ngx-tooltip`](https://www.npmjs.com/package/@solidexpert/ngx-tooltip) · **GitHub:** [solidexpert-ltd/ngx-tooltip](https://github.com/solidexpert-ltd/ngx-tooltip) · **Website:** [solid.expert](https://solid.expert)
+<!-- solidexpert-ecosystem-end -->
+
 Simple tooltip directive for Angular. It uses Bootstrap 3 tooltip CSS classes and does not depend on jQuery.
 
 Fork of [pleerock/ngx-tooltip](https://github.com/pleerock/ngx-tooltip) (`ngx-tooltip` 0.0.9). Maintained by [solidexpert-ltd](https://github.com/solidexpert-ltd).
